@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2ea">
+    <title>AIបកប្រែរ — Local Khmer ↔ English Translator</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="AIបកប្រែរ home">
+          <span class="brand-mark" aria-hidden="true">ប</span>
+          <span>AI<span class="brand-khmer">បកប្រែរ</span></span>
+        </a>
+        <div class="local-badge"><span></span> PRIVATE · RUNS ON YOUR DEVICE</div>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">KHMER ↔ ENGLISH · FREE & LOCAL</p>
+        <h1>Words travel.<br><em>Meaning stays.</em></h1>
+        <p class="intro-copy">Translate text, audio, and video with local AI. Your files stay on this device.</p>
+      </section>
+
+      <section class="workspace" aria-label="Translation workspace">
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="text-tab" role="tab" aria-selected="true" aria-controls="text-panel">Text</button>
+          <button class="tab" id="media-tab" role="tab" aria-selected="false" aria-controls="media-panel">Audio & video</button>
+          <span class="model-status" id="model-status">Checking local models…</span>
+        </div>
+
+        <section class="panel" id="text-panel" role="tabpanel" aria-labelledby="text-tab">
+          <div class="language-row">
+            <label class="language-select">
+              <span class="sr-only">Source language</span>
+              <select id="text-source"><option value="km">Khmer</option><option value="en">English</option></select>
+            </label>
+            <button class="swap-button" id="swap-text" aria-label="Swap translation direction" title="Swap languages">⇄</button>
+            <label class="language-select">
+              <span class="sr-only">Target language</span>
+              <select id="text-target"><option value="en">English</option><option value="km">Khmer</option></select>
+            </label>
+          </div>
+          <div class="translation-grid">
+            <div class="text-card">
+              <textarea id="source-text" maxlength="5000" placeholder="Type or paste text here…" spellcheck="false"></textarea>
+              <div class="card-footer"><span id="char-count">0 / 5,000</span><button class="text-button" id="clear-text">Clear</button></div>
+            </div>
+            <div class="text-card result-card">
+              <div class="result-text empty" id="translation-result" aria-live="polite">Your translation will appear here.</div>
+              <div class="card-footer"><span id="result-state">Ready when you are</span><button class="text-button" id="copy-result" disabled>Copy</button></div>
+            </div>
+          </div>
+          <div class="action-row"><span class="hint">Translations are generated on your computer.</span><button class="primary-button" id="translate-button">Translate <span aria-hidden="true">→</span></button></div>
+        </section>
+
+        <section class="panel hidden" id="media-panel" role="tabpanel" aria-labelledby="media-tab" hidden>
+          <div class="language-row">
+            <label class="language-select">
+              <span class="sr-only">Audio source language</span>
+              <select id="media-source"><option value="km">Khmer</option><option value="en">English</option></select>
+            </label>
+            <button class="swap-button" id="swap-media" aria-label="Swap translation direction" title="Swap languages">⇄</button>
+            <label class="language-select">
+              <span class="sr-only">Audio target language</span>
+              <select id="media-target"><option value="en">English</option><option value="km">Khmer</option></select>
+            </label>
+          </div>
+          <label class="upload-zone" id="upload-zone">
+            <input id="media-file" type="file" accept="audio/*,video/*,.mkv,.flac,.ogg">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <strong>Drop an audio or video file here</strong>
+            <span>or <u>browse files</u> · MP3, WAV, MP4, MOV, MKV · max 500 MB</span>
+          </label>
+          <div class="selected-file hidden" id="selected-file"></div>
+          <div class="action-row media-action"><span class="hint">Speech is transcribed, translated, and timed locally.</span><button class="primary-button" id="media-button" disabled>Transcribe & translate <span aria-hidden="true">→</span></button></div>
+          <div class="segments hidden" id="segments"></div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <span>No account. No cloud. Offline by design.</span>
+        <span class="footer-right">Models download once · Translation stays local</span>
+      </footer>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
